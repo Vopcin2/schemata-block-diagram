@@ -1,0 +1,153 @@
+/* ==========================================================================
+   Schemata Design Tokens
+   Light Studio (default) & Dark Blueprint ([data-theme="dark"])
+   Precision engineering studio palette — hairline borders, crisp elevation
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --bg-canvas: #F8FAFC;
+  --bg-panel: #FFFFFF;
+  --bg-panel-subtle: #F8FAFC;
+  --bg-hover: #F1F5F9;
+  --bg-active: #EFF6FF;
+  --bg-input: #FFFFFF;
+  --bg-block: #FFFFFF;
+  --bg-note: #FFFBEB;
+  --bg-group: rgba(241, 245, 249, 0.55);
+
+  /* Borders */
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --border-block: #CBD5E1;
+  --border-note: #FDE68A;
+  --note-fold: #F59E0B;
+
+  /* Typography Ink */
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #94A3B8;
+
+  /* Brand & Semantic Accents */
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --accent-ring: rgba(37, 99, 235, 0.28);
+  --danger: #DC2626;
+  --danger-soft: rgba(220, 38, 38, 0.10);
+  --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.10);
+
+  /* Canvas Grid, Guides & Edges */
+  --guide-align: #2563EB;
+  --guide-center: #E11D48;
+  --guide-spacing: #059669;
+  --dot-color: #CBD5E1;
+  --grid-line: rgba(148, 163, 184, 0.22);
+  --edge-default: #475569;
+  --edge-halo: #F8FAFC;
+
+  /* Elevation — crisp, tight hairline shadows */
+  --shadow-sm:
+    0 1px 2px rgba(15, 23, 42, 0.05),
+    0 0 0 1px rgba(15, 23, 42, 0.03);
+  --shadow-md:
+    0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    0 2px 4px -1px rgba(15, 23, 42, 0.04),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+  --shadow-lg:
+    0 12px 28px -4px rgba(15, 23, 42, 0.12),
+    0 4px 10px -2px rgba(15, 23, 42, 0.06),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+
+  /* UI Utilities */
+  --backdrop-scrim: rgba(15, 23, 42, 0.36);
+  --scrollbar-thumb: rgba(148, 163, 184, 0.42);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.62);
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion */
+  --ease-crisp: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 100ms;
+  --t-ui: 140ms;
+
+  /* Shell Geometry */
+  --topbar-h: 44px;
+  --palette-w: 236px;
+  --inspector-w: 272px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0B1120;
+  --bg-panel: #111827;
+  --bg-panel-subtle: #0F172A;
+  --bg-hover: #1E293B;
+  --bg-active: rgba(59, 130, 246, 0.16);
+  --bg-input: #0B1220;
+  --bg-block: #151F32;
+  --bg-note: #2A2312;
+  --bg-group: rgba(30, 41, 59, 0.42);
+
+  /* Borders */
+  --border-subtle: #1E293B;
+  --border-strong: #334155;
+  --border-block: #334155;
+  --border-note: #713F12;
+  --note-fold: #D97706;
+
+  /* Typography Ink */
+  --ink-primary: #F1F5F9;
+  --ink-secondary: #94A3B8;
+  --ink-muted: #64748B;
+
+  /* Brand & Semantic Accents */
+  --accent: #60A5FA;
+  --accent-hover: #3B82F6;
+  --accent-soft: rgba(96, 165, 250, 0.16);
+  --accent-ring: rgba(96, 165, 250, 0.35);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.14);
+
+  /* Canvas Grid, Guides & Edges */
+  --guide-align: #60A5FA;
+  --guide-center: #FB7185;
+  --guide-spacing: #34D399;
+  --dot-color: #1E293B;
+  --grid-line: rgba(51, 65, 85, 0.45);
+  --edge-default: #94A3B8;
+  --edge-halo: #0B1120;
+
+  /* Elevation — crisp dark blueprint separation */
+  --shadow-sm:
+    0 1px 2px rgba(2, 6, 23, 0.45),
+    0 0 0 1px rgba(148, 163, 184, 0.06);
+  --shadow-md:
+    0 6px 16px -3px rgba(2, 6, 23, 0.55),
+    0 2px 5px -1px rgba(2, 6, 23, 0.35),
+    0 0 0 1px rgba(148, 163, 184, 0.08);
+  --shadow-lg:
+    0 16px 36px -6px rgba(2, 6, 23, 0.72),
+    0 6px 14px -3px rgba(2, 6, 23, 0.48),
+    0 0 0 1px rgba(148, 163, 184, 0.10);
+
+  /* UI Utilities */
+  --backdrop-scrim: rgba(2, 6, 23, 0.65);
+  --scrollbar-thumb: rgba(71, 85, 105, 0.55);
+  --scrollbar-thumb-hover: rgba(100, 116, 139, 0.78);
+}
