@@ -11,7 +11,7 @@
     "preview": "vite preview --host",
     "start": "node server.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test test/server.test.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
