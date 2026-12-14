@@ -64,7 +64,9 @@ function writeBoundDiagram(doc) {
   if (BOUND_FILE) {
     fs.mkdirSync(path.dirname(BOUND_FILE), { recursive: true });
     const serialized = JSON.stringify(doc, null, 2);
-    fs.writeFileSync(BOUND_FILE, serialized, 'utf8');
+    const tmpFile = `${BOUND_FILE}.${process.pid}.${Date.now()}.tmp`;
+    fs.writeFileSync(tmpFile, serialized, 'utf8');
+    fs.renameSync(tmpFile, BOUND_FILE);
     try {
       lastDiskMtimeMs = fs.statSync(BOUND_FILE).mtimeMs;
     } catch {
@@ -79,6 +81,8 @@ function sendJson(res, status, payload) {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'Referrer-Policy': 'same-origin',
   });
   res.end(body);
 }
@@ -183,11 +187,20 @@ const server = http.createServer(async (req, res) => {
   }
 
   // --- Static Frontend Serving ---
-  const safePath = path.normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(DIST_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath);
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(urlPath);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Bad Request');
+    return;
+  }
 
-  if (!filePath.startsWith(DIST_DIR)) {
-    res.writeHead(403);
+  const safePath = path.normalize(decodedPath).replace(/^(\.\.[/\\])+/, '');
+  let filePath = path.resolve(DIST_DIR, safePath === '/' || safePath === '\\' ? 'index.html' : safePath.replace(/^[/\\]+/, ''));
+
+  if (filePath !== DIST_DIR && !filePath.startsWith(DIST_DIR + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
     return;
   }
@@ -205,6 +218,8 @@ const server = http.createServer(async (req, res) => {
       'Content-Type': contentType,
       'Cache-Control': isAsset ? 'public, max-age=31536000, immutable' : 'no-cache',
       'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'same-origin',
     });
 
     const stream = fs.createReadStream(filePath);
